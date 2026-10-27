@@ -4,26 +4,25 @@
 
 ## Quick start
 
-Requirements: Node 22 LTS or newer, pnpm 10.20.0, and a Supabase project with the migrations applied.
+Requirements: Node 22 LTS or newer, npm 10 (included with Node 22), and a Supabase project with the migrations applied.
 
 ```sh
-corepack enable
-pnpm install --frozen-lockfile
+npm ci
 cp .env.example .env.local
 # Fill in the project URL, publishable key, and app URL.
-pnpm dev
+npm run dev
 ```
 
 Open http://localhost:3000. No secret or service-role key is needed by this application.
 
 ```sh
-pnpm typecheck
-pnpm lint
-pnpm build
-pnpm start
+npm run typecheck
+npm run lint
+npm run build
+npm start
 ```
 
-Development and production builds use Webpack. The pnpm lockfile is the canonical dependency lock.
+Development and production builds use Webpack. `package-lock.json` is the canonical dependency lock; use `npm ci` for reproducible installations.
 
 ## Implemented workflows
 
@@ -71,12 +70,12 @@ Versioned SQL is in `supabase/migrations`. Migrations were applied through the S
 For a **new local/test database**:
 
 ```sh
-pnpm exec supabase start
-pnpm exec supabase db reset
-pnpm exec supabase status
+npx supabase start
+npx supabase db reset
+npx supabase status
 ```
 
-Copy the local URL and publishable/anon key from `status` into a local environment file. Use a publishable key for hosted applications. For a new remote environment, link the correct project and review the SQL before `pnpm exec supabase db push`. Never reset a remote database. Existing connected project data was not overwritten.
+Copy the local URL and publishable/anon key from `status` into a local environment file. Use a publishable key for hosted applications. For a new remote environment, link the correct project and review the SQL before `npx supabase db push`. Never reset a remote database. Existing connected project data was not overwritten.
 
 Tables: `profiles`, `groups`, `group_members`, `group_invites`, `guest_identities`, `players`, `matches`, `match_participants`, `player_group_ratings`, `teams`, `team_assignments`, `team_generation_runs`, `match_events`, `recurring_templates`. The private schema contains authorization helpers, transactional implementations and persistent rate-limit buckets.
 
@@ -128,7 +127,7 @@ Locks, selected participant eligibility, configured team capacity, pair/separati
 ## Local demonstration data
 
 ```sh
-pnpm db:seed:local
+npm run db:seed:local
 ```
 
 Requires `psql` and the local Supabase database. Seeds are disabled in automatic configuration, and both the Node runner and SQL require an explicit local-only path. The demo includes a clearly marked group, 15 Thai player profiles/ratings, one upcoming match with a waitlist, one completed match and published teams. Local login: `captain@kickoff.local` / `LocalFootball123!`. This seed was **not applied to the connected hosted project**.
@@ -136,7 +135,7 @@ Requires `psql` and the local Supabase database. Seeds are disabled in automatic
 ## Vercel deployment
 
 1. Push this repository to your Git provider and import it into Vercel as a Next.js project.
-2. Choose Node 22 LTS and pnpm; use `pnpm install --frozen-lockfile` and `pnpm build`.
+2. Choose Node 22 LTS and npm; use `npm ci` and `npm run build`.
 3. Add the required public environment variables for the verified Supabase project and the final HTTPS app origin.
 4. Configure Supabase Site URL, email and OAuth redirect URLs as above. The existing project already has the application's migrations applied.
 5. Deploy, then repeat login, guest join/cancel, realtime, publish and PNG export smoke checks against the final domain.

@@ -1,7 +1,7 @@
 -- Local development ONLY. scripts/seed-local.mjs enforces a loopback database URL.
 -- This file is deliberately disabled in config.toml's automatic seed settings.
 begin;
-do $$begin if current_setting('kickoff.allow_demo_seed',true) is distinct from 'yes' then raise exception 'Demo seed is disabled. Use pnpm db:seed:local with a loopback database.';end if;end$$;
+do $$begin if current_setting('kickoff.allow_demo_seed',true) is distinct from 'yes' then raise exception 'Demo seed is disabled. Use npm run db:seed:local with a loopback database.';end if;end$$;
 insert into auth.users(instance_id,id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at,confirmation_token,recovery_token,email_change_token_new,email_change) values('00000000-0000-0000-0000-000000000000','11111111-1111-4111-8111-111111111111','authenticated','authenticated','captain@kickoff.local',extensions.crypt('LocalFootball123!',extensions.gen_salt('bf')),now(),'{"provider":"email","providers":["email"]}','{"display_name":"Demo Captain"}',now(),now(),'','','','') on conflict(id) do nothing;
 insert into auth.identities(id,user_id,provider_id,identity_data,provider,created_at,updated_at) values('11111111-1111-4111-8111-111111111112','11111111-1111-4111-8111-111111111111','11111111-1111-4111-8111-111111111111','{"sub":"11111111-1111-4111-8111-111111111111","email":"captain@kickoff.local","email_verified":true}','email',now(),now()) on conflict do nothing;
 select set_config('request.jwt.claims','{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}',true);
